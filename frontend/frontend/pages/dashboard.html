@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h2>Dashboard</h2>
+
+  <div id="stats"></div>
+
+  <script>
+    fetch("http://localhost:5000/api/dashboard", {
+      headers: {
+        Authorization: localStorage.getItem("token")
+      }
+    })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("stats").innerHTML = `
+          <p>Total Books: ${data.totalBooks}</p>
+          <p>Issued Books: ${data.issuedBooks}</p>
+        `;
+      });
+  </script>
+</body>
+</html>

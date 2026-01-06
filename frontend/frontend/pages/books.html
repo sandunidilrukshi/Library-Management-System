@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Books</title>
+</head>
+<body>
+  <h2>Books List</h2>
+  <ul id="bookList"></ul>
+
+  <script>
+    fetch("http://localhost:5000/api/books", {
+      headers: {
+        Authorization: localStorage.getItem("token")
+      }
+    })
+      .then(res => res.json())
+      .then(books => {
+        const list = document.getElementById("bookList");
+        books.forEach(b => {
+          list.innerHTML += `<li>${b.title} - ${b.quantity}</li>`;
+        });
+      });
+  </script>
+</body>
+</html>
